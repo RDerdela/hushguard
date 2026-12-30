@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сигнализация — защита от кражи для Android и iPhone | PhoneGuard</title>
+  <meta name="description" content="Громкая сирена, если телефон подняли без вас. Тихая отмена, если вернули на место. Снять охрану может только владелец. Фото и видео нарушителя, оповещения в Telegram или на вебхук — по желанию. Без рекламы, слежки и сбора данных.">
+  <meta name="theme-color" content="#07090d">
+  <meta property="og:title" content="Сигнализация — защита от кражи для Android и iPhone">
+  <meta property="og:description" content="Громкая сирена, тихая отмена, фото и видео нарушителя и оповещения в Telegram. Снять охрану может только владелец.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hushguard.uk/">
+  <link rel="canonical" href="https://hushguard.uk/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-512.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="logo-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5a5a"/>
+      <stop offset="1" stop-color="#c81e1e"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-logo" viewBox="19 19 70 70">
+    <path d="M54,27 L77,35.5 V54 C77,68.5 67,77.5 54,83 C41,77.5 31,68.5 31,54 V35.5 Z" fill="url(#logo-grad)"/>
+    <rect x="50.5" y="40" width="7" height="25" rx="3.5" fill="#fff"/>
+    <circle cx="54" cy="72" r="4" fill="#fff"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-siren" viewBox="0 0 24 24">
+    <path d="M4 9v6h4l5 4V5L8 9H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-owner" viewBox="0 0 24 24">
+    <path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-modes" viewBox="0 0 24 24">
+    <rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M10 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M3 8.5a7.5 7.5 0 0 1 2-4M21 8.5a7.5 7.5 0 0 0-2-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="i-return" viewBox="0 0 24 24">
+    <path d="M8 5L4 9l4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M4 9h9a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-clap" viewBox="0 0 24 24">
+    <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24">
+    <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M12 10V8.5a1.5 1.5 0 0 1 3 0V11M15 11V9.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-4-2l-2.7-3.6a1.6 1.6 0 0 1 2.5-2L9 14.5V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-log" viewBox="0 0 24 24">
+    <path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="4.5" cy="6" r="1.3" fill="currentColor"/>
+    <circle cx="4.5" cy="12" r="1.3" fill="currentColor"/>
+    <circle cx="4.5" cy="18" r="1.3" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24">
+    <path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="15" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="9" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24">
+    <rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-cloud-off" viewBox="0 0 24 24">
+    <path d="M7.5 18h9a4.2 4.2 0 0 0 1.3-8.2A5.7 5.7 0 0 0 7.6 8M6.4 11.2A4.5 4.5 0 0 0 7.5 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24">
+    <path d="M3.5 12s3.2-6 8.5-6c1.4 0 2.6.3 3.7.8M20.5 12s-3.2 6-8.5 6c-1.3 0-2.5-.3-3.6-.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M9.8 9.8a3.1 3.1 0 0 0 4.4 4.4M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M6 6l12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24">
+    <path d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-flash" viewBox="0 0 24 24">
+    <path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12l1-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24">
+    <path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 5 2 6.5 2 6.5H4.5s2-1.5 2-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M10 19a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24">
+    <path d="M4 8.5h3l1.5-2.5h7L17 8.5h3a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="12" cy="14" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24">
+    <rect x="2.5" y="8" width="16.5" height="8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M21.5 11v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <rect x="5" y="10.5" width="7" height="3" rx="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24">
+    <path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="3" y="13.5" width="4.5" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <rect x="16.5" y="13.5" width="4.5" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="i-keypad" viewBox="0 0 24 24">
+    <circle cx="7" cy="6.5" r="1.5" fill="currentColor"/>
+    <circle cx="12" cy="6.5" r="1.5" fill="currentColor"/>
+    <circle cx="17" cy="6.5" r="1.5" fill="currentColor"/>
+    <circle cx="7" cy="12" r="1.5" fill="currentColor"/>
+    <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+    <circle cx="17" cy="12" r="1.5" fill="currentColor"/>
+    <circle cx="7" cy="17.5" r="1.5" fill="currentColor"/>
+    <circle cx="12" cy="17.5" r="1.5" fill="currentColor"/>
+    <circle cx="17" cy="17.5" r="1.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24">
+    <path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0c0 5 6.5 11 6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5S9.5 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-video" viewBox="0 0 24 24">
+    <rect x="3" y="6.5" width="12.5" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M15.5 10.5l5-2.5v8l-5-2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24">
+    <path d="M4 9.5a11.5 11.5 0 0 1 16 0M7 13a7.2 7.2 0 0 1 10 0M10 16.5a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="12" cy="19.5" r="1.2" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24">
+    <path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24">
+    <rect x="3.5" y="5.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M3.5 10h17M8 3.5v4M16 3.5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-sim" viewBox="0 0 24 24">
+    <path d="M6 3.5h9l4 4v13H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="9" y="10.5" width="7" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M12.5 10.5v6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="i-snatch" viewBox="0 0 24 24">
+    <rect x="7.5" y="10" width="9" height="10.5" rx="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M12 7V3M9.5 5L12 3l2.5 2M5.5 15l-2 1.5M18.5 15l2 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main" data-i18n="a11y.skip">Перейти к содержимому</a>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="PhoneGuard">
+      <svg class="brand-logo" viewBox="19 19 70 70" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="brand-text">
+        <span class="brand-name" data-i18n="brand.name">Сигнализация</span>
+        <span class="brand-sub" data-i18n="brand.sub">PhoneGuard</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navMenu" aria-label="Основная навигация" data-i18n-aria-label="nav.aria">
+      <a href="#threat" data-i18n="nav.threat">Угроза</a>
+      <a href="#features" data-i18n="nav.features">Возможности</a>
+      <a href="#how" data-i18n="nav.how">Как работает</a>
+      <a href="#return" data-i18n="nav.return">Тихая отмена</a>
+      <a href="#video" data-i18n="nav.video">Видео</a>
+      <a href="#alerts" data-i18n="nav.alerts">Оповещения</a>
+      <a href="#pro" data-i18n="nav.pro">Pro</a>
+      <a href="#privacy" data-i18n="nav.privacy">Приватность</a>
+      <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+      <a class="btn btn-primary btn-sm nav-menu-cta" href="#download">
+        <span data-i18n="nav.download">Скачать</span>
+      </a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Язык">
+        <button type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-primary btn-sm nav-cta" href="#download">
+        <span data-i18n="nav.download">Скачать</span>
+      </a>
+      <button type="button" class="nav-burger" id="navBurger" aria-controls="navMenu" aria-expanded="false" aria-label="Открыть меню">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+    <div class="hero-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-spotlight" aria-hidden="true"></div>
+    <div class="hero-beam" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.badge">Защита от кражи · Android и iPhone</span></p>
+        <h1>
+          <span data-i18n="hero.title1">Подняли телефон без вас —</span>
+          <span class="grad" data-i18n="hero.title2">сирена.</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero.sub">«Сигнализация» превращает телефон в охраняемый предмет. Громкая сирена даже в беззвучном режиме, и снять её можете только вы — лицом, пальцем или своим PIN-кодом. В Pro — фото нарушителя с двух камер и оповещение в Telegram.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://play.google.com/store/apps/details?id=com.phoneguard.alarm" target="_blank" rel="noopener">
+            <span data-i18n="hero.ctaPrimary">Скачать приложение</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn-secondary btn-lg" href="#how" data-i18n="hero.ctaSecondary">Как это работает</a>
+        </div>
+        <ul class="hero-points">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.point1">Бесплатная основа</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.point2">Без рекламы и трекеров</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.point3">Данные — только на телефоне</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="hero-orbit" aria-hidden="true"></div>
+        <div class="hero-orbit hero-orbit-2" aria-hidden="true"></div>
+        <div class="hero-radar" aria-hidden="true"></div>
+        <div class="hero-floor" aria-hidden="true"></div>
+        <div class="hero-phone-shadow" aria-hidden="true"></div>
+        <div class="hero-phone-ghost ghost-1" aria-hidden="true"></div>
+        <div class="hero-phone-ghost ghost-2" aria-hidden="true"></div>
+
+        <div class="phone hero-phone" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="phone-glare" aria-hidden="true"></div>
+            <div class="phone-status">
+              <span>09:41</span>
+              <span class="status-battery"></span>
+            </div>
+            <div class="phone-island"></div>
+
+            <div class="scene-stage">
+              <div class="app-scene is-active" data-hero-scene="armed">
+                <div class="scene-head">
+                  <span class="scene-title" data-i18n="hero.phoneTitle">Сигнализация</span>
+                </div>
+                <div class="app-ring ring-green">
+                  <span data-i18n="hero.phoneState">Охрана</span>
+                </div>
+                <div class="app-hint" data-i18n="hero.phoneHint">Телефон под охраной</div>
+                <div class="scene-meta">
+                  <span class="scene-pill"><svg class="icon" aria-hidden="true"><use href="#i-tap"/></svg><span data-i18n="scene.modeTable">На столе</span></span>
+                  <span class="scene-pill"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="scene.grace5">5 с</span></span>
+                </div>
+                <div class="app-btn app-btn-static" data-i18n="hero.phoneBtn">Снять охрану (Face ID)</div>
+              </div>
+
+              <div class="app-scene" data-hero-scene="grace">
+                <div class="scene-head">
+                  <span class="scene-title" data-i18n="hero.phoneTitle">Сигнализация</span>
+                </div>
+                <div class="app-ring ring-amber hero-count-ring">
+                  <span class="hero-count">5</span>
+                </div>
+                <div class="app-hint" data-i18n="scene.graceHint">Положите телефон на место или разблокируйте его, иначе включится сирена</div>
+                <div class="scene-meta">
+                  <span class="scene-pill is-amber"><svg class="icon" aria-hidden="true"><use href="#i-return"/></svg><span data-i18n="scene.quietCancel">Тихая отмена</span></span>
+                </div>
+                <div class="app-btn app-btn-static" data-i18n="hero.phoneBtn">Снять охрану (Face ID)</div>
+              </div>
+
+              <div class="app-scene" data-hero-scene="alarm">
+                <div class="scene-head">
+                  <span class="scene-title" data-i18n="hero.phoneTitle">Сигнализация</span>
+                </div>
+                <div class="app-ring ring-white">
+                  <span data-i18n="demo.alarm">ТРЕВОГА</span>
+                </div>
+                <div class="alarm-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="app-hint" data-i18n="demo.alarmHint">Подтвердите, что это вы, чтобы выключить</div>
+                <div class="app-btn app-btn-static" data-i18n="hero.phoneBtn">Снять охрану (Face ID)</div>
+              </div>
+
+              <div class="app-scene" data-hero-scene="photos">
+                <div class="scene-head">
+                  <span class="scene-title" data-i18n="scene.photoTitle">Фото (2)</span>
+                  <em class="scene-badge" data-i18n="scene.proAndroid">Pro · Android</em>
+                </div>
+                <div class="scene-photos">
+                  <div class="photo-card is-front"><span class="photo-face"></span><i>01</i></div>
+                  <div class="photo-card is-back"><span class="photo-room"></span><i>02</i></div>
+                </div>
+                <div class="scene-caption" data-i18n="scene.photoCaption">09:41 · подняли со стола</div>
+                <div class="scene-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="scene.photoNote">Хранятся только на телефоне</span></div>
+                <div class="app-btn app-btn-static" data-i18n="scene.shareBtn">Поделиться</div>
+              </div>
+
+              <div class="app-scene" data-hero-scene="alert">
+                <div class="scene-head">
+                  <span class="scene-title" data-i18n="scene.alertTitle">Оповещение</span>
+                  <em class="scene-badge">Pro</em>
+                </div>
+                <div class="scene-tg">
+                  <div class="scene-tg-head">
+                    <span class="scene-tg-avatar"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+                    <div>
+                      <strong data-i18n="scene.tgBot">Бот PhoneGuard</strong>
+                      <small data-i18n="scene.tgNow">сейчас · доставлено</small>
+                    </div>
+                  </div>
+                  <div class="scene-tg-bubble">
+                    <strong data-i18n="scene.tgMsgTitle">Тревога PhoneGuard</strong>
+                    <span class="scene-tg-reason" data-i18n="scene.tgReason">Телефон подняли со стола</span>
+                    <span class="scene-tg-place"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg>55.75580, 37.61730</span>
+                    <time>09:41</time>
+                  </div>
+                </div>
+                <div class="scene-note"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span data-i18n="scene.alertNote">На ваш Telegram или вебхук</span></div>
+                <div class="scene-switch-row">
+                  <span data-i18n="scene.alertSwitch">Оповещения в Telegram</span>
+                  <i class="scene-switch is-on"></i>
+                </div>
+              </div>
+
+              <div class="app-scene" data-hero-scene="log">
+                <div class="scene-head">
+                  <span class="scene-title" data-i18n="scene.logTitle">Журнал тревог</span>
+                </div>
+                <div class="scene-log">
+                  <div class="scene-log-row is-red">
+                    <strong>09:41</strong>
+                    <div><span data-i18n="scene.logMotion">подняли со стола</span><small data-i18n="scene.logSiren">сирена 14 с</small></div>
+                  </div>
+                  <div class="scene-log-row is-amber">
+                    <strong>08:12</strong>
+                    <div><span data-i18n="scene.logCharger">выдернули зарядку</span><small data-i18n="scene.logDisarmed">сняли через 4 с</small></div>
+                  </div>
+                  <div class="scene-log-row is-green">
+                    <strong data-i18n="scene.yesterday">вчера</strong>
+                    <div><span data-i18n="scene.logReturned">вернули на место</span><small data-i18n="scene.logQuiet">без сирены · 5 с</small></div>
+                  </div>
+                </div>
+                <div class="scene-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="scene.logNote">Журнал хранится на телефоне</span></div>
+                <div class="app-btn app-btn-static" data-i18n="scene.logClear">Очистить журнал</div>
+              </div>
+            </div>
+
+            <div class="hero-scene-dots" aria-hidden="true">
+              <span class="is-active"></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="phone-home"></div>
+          </div>
+        </div>
+
+        <div class="hero-chips">
+          <div class="chip chip-1">
+            <span class="chip-ic is-green"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span data-i18n="hero.chip1">Датчик движения: покой</span>
+          </div>
+          <div class="chip chip-2">
+            <span class="chip-ic is-red"><svg class="icon" aria-hidden="true"><use href="#i-siren"/></svg></span>
+            <span data-i18n="hero.chip2">Сирена даже в беззвучном режиме</span>
+          </div>
+          <div class="chip chip-3">
+            <span class="chip-ic is-amber"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <span data-i18n="hero.chip3">Только владелец снимет охрану</span>
+          </div>
+          <div class="chip chip-4">
+            <span class="chip-ic is-green"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+            <span data-i18n="hero.chip4">Оповещение в Telegram, если телефон взяли</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.1">Сирена даже в беззвучном режиме</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.2">Снятие только владельцем</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.3">Охрана работает без интернета</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.4">Тихая отмена, если вернули</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.5">Без рекламы и трекеров</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.6">Данные остаются на телефоне</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.7">Фото и видео нарушителя</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.8">Оповещения в Telegram и на вебхук</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.9">14 языков интерфейса</span></span>
+        </div>
+        <div class="ticker-group">
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.1">Сирена даже в беззвучном режиме</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.2">Снятие только владельцем</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.3">Охрана работает без интернета</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.4">Тихая отмена, если вернули</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.5">Без рекламы и трекеров</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.6">Данные остаются на телефоне</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.7">Фото и видео нарушителя</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.8">Оповещения в Telegram и на вебхук</span></span>
+          <span class="ticker-item"><svg class="icon"><use href="#i-star"/></svg><span data-i18n="ticker.9">14 языков интерфейса</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="Коротко о приложении">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat" data-reveal>
+          <div class="stat-num">0</div>
+          <div class="stat-label" data-i18n="stats.1label">рекламы, аккаунтов и трекеров</div>
+        </div>
+        <div class="stat" data-reveal>
+          <div class="stat-num" data-count="14">14</div>
+          <div class="stat-label" data-i18n="stats.2label">языков интерфейса</div>
+        </div>
+        <div class="stat" data-reveal>
+          <div class="stat-num">3–10 с</div>
+          <div class="stat-label" data-i18n="stats.3label">на подтверждение, что это вы</div>
+        </div>
+        <div class="stat" data-reveal>
+          <div class="stat-num" data-count="2">2</div>
+          <div class="stat-label" data-i18n="stats.4label">платформы: Android и iPhone</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREAT -->
+  <section class="section threat" id="threat">
+    <div class="threat-bg" aria-hidden="true">
+      <div class="threat-orb"></div>
+      <div class="threat-lines"></div>
+    </div>
+    <div class="container">
+      <div class="threat-head" data-reveal>
+        <p class="section-eyebrow" data-i18n="threat.eyebrow">Угроза</p>
+        <h2 class="section-title threat-title">
+          <span data-i18n="threat.title">Пока вы отвернулись —</span>
+          <span class="grad grad-red" data-i18n="threat.titleAccent">он уже в чужих руках.</span>
+        </h2>
+        <p class="section-sub" data-i18n="threat.sub">Вор не предупреждает. Он просто берёт телефон со стола в ту секунду, когда вы отвлеклись. «Сигнализация» превращает эту секунду в громкую, яркую и очень заметную тревогу.</p>
+      </div>
+
+      <div class="threat-grid">
+        <article class="threat-card threat-card-bad" data-reveal>
+          <div class="threat-card-head">
+            <span class="threat-tag is-bad" data-i18n="threat.vsBadge">Без охраны</span>
+            <span class="threat-ic is-bad"><svg class="icon" aria-hidden="true"><use href="#i-ban"/></svg></span>
+          </div>
+          <p data-i18n="threat.vsBad">Телефон тихо уезжает в чужой карман. Вы узнаёте об этом, когда уже поздно.</p>
+          <div class="threat-silent" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </article>
+
+        <article class="threat-card threat-card-good" data-reveal>
+          <div class="threat-card-head">
+            <span class="threat-tag is-good" data-i18n="threat.vsGoodBadge">С «Сигнализацией»</span>
+            <span class="threat-ic is-good"><svg class="icon" aria-hidden="true"><use href="#i-siren"/></svg></span>
+          </div>
+          <p data-i18n="threat.vsGood">Сирена, которую слышит весь этаж. Вор бросает телефон и уходит ни с чем.</p>
+          <div class="threat-siren-visual" aria-hidden="true">
+            <span class="siren-beacon"></span>
+            <div class="eq eq-lg">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="threat-timeline" data-reveal>
+        <div class="threat-timeline-head">
+          <span class="live-dot is-red"></span>
+          <span data-i18n="threat.timelineTitle">Что происходит, когда телефон берут</span>
+        </div>
+        <ol class="threat-steps">
+          <li>
+            <span class="threat-time" data-i18n="threat.s1time">0.0 с</span>
+            <span data-i18n="threat.s1">Рука касается телефона — датчик движения сработал</span>
+          </li>
+          <li>
+            <span class="threat-time" data-i18n="threat.s2time">0.3 с</span>
+            <span data-i18n="threat.s2">Короткая вибрация: «Положите на место»</span>
+          </li>
+          <li>
+            <span class="threat-time" data-i18n="threat.s3time">3–10 с</span>
+            <span data-i18n="threat.s3">Отсчёт, чтобы вернуть телефон или подтвердить, что это вы</span>
+          </li>
+          <li>
+            <span class="threat-time" data-i18n="threat.s4time">дальше</span>
+            <span data-i18n="threat.s4">Сирена на максимуме и запись в журнал</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="threat-cta" data-reveal>
+        <a class="btn btn-primary btn-lg" href="#how">
+          <span data-i18n="threat.cta">Попробовать демо</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-eyebrow" data-i18n="features.eyebrow">Возможности</p>
+        <h2 class="section-title" data-i18n="features.title">Всё, чтобы телефон нельзя было взять незаметно</h2>
+        <p class="section-sub" data-i18n="features.sub">Сирена, тихая отмена, фото и видео нарушителя, оповещения в Telegram, журнал тревог и защита от выхватывания — в одном приложении, которое работает без интернета.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card span-6 card-siren" data-reveal>
+          <div class="card-icon is-red"><svg class="icon" aria-hidden="true"><use href="#i-siren"/></svg></div>
+          <h3 data-i18n="f.siren.title">Громкая сирена</h3>
+          <p data-i18n="f.siren.text">Звучит громко, даже если телефон в беззвучном режиме или включён «Не беспокоить». На Android — через динамик на максимальной громкости; на iPhone громкость зависит от системной, а звук идёт в подключённые наушники. Замолчит только после подтверждения владельца.</p>
+          <div class="eq card-eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="siren-waves" aria-hidden="true"><span></span><span></span><span></span></div>
+        </article>
+
+        <article class="card span-3" data-reveal>
+          <div class="card-icon is-amber"><svg class="icon" aria-hidden="true"><use href="#i-owner"/></svg></div>
+          <h3 data-i18n="f.owner.title">Только владелец</h3>
+          <p data-i18n="f.owner.text">Снятие — по Face ID, отпечатку или своему PIN. В строгом режиме код разблокировки не поможет: его могли подсмотреть.</p>
+          <div class="face-line" aria-hidden="true">
+            <span class="face-ring"></span>
+            <span class="pin-pill"><i></i><i></i><i></i><i></i></span>
+          </div>
+        </article>
+
+        <article class="card span-3" data-reveal>
+          <div class="card-icon is-green"><svg class="icon" aria-hidden="true"><use href="#i-modes"/></svg></div>
+          <h3 data-i18n="f.modes.title">На столе и в кармане</h3>
+          <p data-i18n="f.modes.text">На столе сирена сработает, если телефон поднимут. В кармане или сумке — если достанут. На iPhone режим «В кармане» работает, пока приложение открыто.</p>
+          <div class="mode-pills" aria-hidden="true">
+            <span class="mode-pill"><svg class="icon"><use href="#i-tap"/></svg></span>
+            <span class="mode-pill is-on"><svg class="icon"><use href="#i-modes"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card span-6 card-alerts" data-reveal>
+          <div class="card-top">
+            <div class="card-icon is-green"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></div>
+            <span class="tag-new is-pro" data-i18n="f.proTag">Pro</span>
+          </div>
+          <h3 data-i18n="f.alerts.title">Оповещения в Telegram и на вебхук</h3>
+          <p data-i18n="f.alerts.text">При тревоге придёт сообщение в ваш Telegram-бот или на вебхук; на Android — ещё и при неверном коде блокировки или отпечатке. По желанию — со ссылкой на карту. В Telegram-боте работают команды /find, /siren, /stop, /location и /help. Своего сервера у нас нет, адрес хранится только на телефоне.</p>
+          <div class="alert-mini" aria-hidden="true">
+            <span class="alert-mini-rings"><i></i><i></i><i></i></span>
+            <div class="mini-msg">
+              <span class="mini-msg-ic"><svg class="icon"><use href="#i-bell"/></svg></span>
+              <span class="mini-msg-lines"><i></i><i></i></span>
+            </div>
+            <div class="mini-msg is-second">
+              <span class="mini-msg-ic is-pin"><svg class="icon"><use href="#i-map-pin"/></svg></span>
+              <span class="mini-msg-lines"><i></i></span>
+            </div>
+          </div>
+          <a class="card-link" href="#alerts"><span data-i18n="f.alerts.link">Как приходит тревога</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="card span-6 card-photo" data-reveal>
+          <div class="card-top">
+            <div class="card-icon is-amber"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></div>
+            <span class="tag-new is-pro" data-i18n="f.proTag">Pro</span>
+          </div>
+          <h3 data-i18n="f.photo.title">Фото нарушителя с двух камер</h3>
+          <p data-i18n="f.photo.text">На Android, когда телефон поднимают, передняя камера снимает лицо, а задняя — всё вокруг. Ещё один снимок можно получить при неверном коде или отпечатке. Снимки остаются в памяти приложения, пока вы сами не отправите их через «Поделиться». На iPhone камера в фоне недоступна — это ограничение iOS.</p>
+          <div class="photo-strip" aria-hidden="true">
+            <div class="photo-card is-front">
+              <span class="photo-face"></span>
+              <i>01</i>
+            </div>
+            <span class="photo-flash"><svg class="icon"><use href="#i-flash"/></svg></span>
+            <div class="photo-card is-back">
+              <span class="photo-room"></span>
+              <i>02</i>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-6 card-video" data-reveal>
+          <div class="card-top">
+            <div class="card-icon is-red"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></div>
+            <span class="tag-new is-pro" data-i18n="f.proTag">Pro</span>
+          </div>
+          <h3 data-i18n="f.video.title">Видео-улика 8 секунд</h3>
+          <p data-i18n="f.video.text">На Android (Pro) при тревоге фронтальная камера записывает 8-секундный ролик со звуком, если вы разрешили микрофон. Ролик хранится в памяти приложения, пока вы сами не отправите его через «Поделиться». На iPhone фоновая камера недоступна, поэтому записи там нет.</p>
+          <div class="video-strip" aria-hidden="true">
+            <span class="video-rec"></span>
+            <span class="video-bar"></span>
+            <span class="video-time">8 s</span>
+          </div>
+        </article>
+
+        <article class="card span-6" data-reveal>
+          <div class="card-top">
+            <div class="card-icon is-red"><svg class="icon" aria-hidden="true"><use href="#i-snatch"/></svg></div>
+            <span class="tag-new is-pro" data-i18n="f.proTag">Pro</span>
+          </div>
+          <h3 data-i18n="f.snatch.title">Защита от выхватывания и «Бег и спорт»</h3>
+          <p data-i18n="f.snatch.text">Резкий рывок — сирена сразу, без отсчёта, даже с выключенным или заблокированным экраном. Ходьба, бег и тренировки с телефоном в руке тревогу не поднимают, а режим «Бег и спорт» запоминает ваш ритм между подходами. Работает, пока приложение запущено в фоне.</p>
+          <div class="mode-pills" aria-hidden="true">
+            <span class="mode-pill"><svg class="icon"><use href="#i-tap"/></svg></span>
+            <span class="mode-pill is-on"><svg class="icon"><use href="#i-snatch"/></svg></span>
+            <span class="mode-pill"><svg class="icon"><use href="#i-modes"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card span-6 card-profiles" data-reveal>
+          <div class="card-icon is-green"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></div>
+          <h3 data-i18n="f.profiles.title">Профили: «Дом», «Офис», «Кафе», «Карман»</h3>
+          <p data-i18n="f.profiles.text">Один тап задаёт режим, чувствительность, время на разблокировку и задержку включения. Строгий режим, пауза на звонок и тихая отмена остаются включены. Активный профиль подсвечен, пока вы не смените параметр вручную.</p>
+          <div class="profile-pills" aria-hidden="true">
+            <span class="profile-pill is-on" data-i18n="f.profiles.home">Дом</span>
+            <span class="profile-pill" data-i18n="f.profiles.office">Офис</span>
+            <span class="profile-pill" data-i18n="f.profiles.cafe">Кафе</span>
+            <span class="profile-pill" data-i18n="f.profiles.pocket">Карман</span>
+          </div>
+        </article>
+
+        <article class="card span-6 card-autoprotect" data-reveal>
+          <div class="card-top">
+            <div class="card-icon is-amber"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
+            <span class="tag-new is-pro" data-i18n="f.proTag">Pro</span>
+          </div>
+          <h3 data-i18n="f.autoprotect.title">Авто-продолжение охраны</h3>
+          <p data-i18n="f.autoprotect.text">После снятия охрана сама вернётся через 10, 30 или 60 секунд. На экране виден отсчёт, его можно остановить кнопкой или выключить функцию. Сначала идёт обычная задержка включения, чтобы успеть положить телефон. По умолчанию выключено.</p>
+          <div class="auto-count" aria-hidden="true">
+            <span class="auto-ring"><b>30</b></span>
+            <span class="auto-copy"><span data-i18n="f.autoprotect.ring">До охраны</span><i></i><i></i></span>
+          </div>
+        </article>
+
+        <article class="card span-6" data-reveal>
+          <div class="card-top">
+            <div class="card-icon is-green"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></div>
+            <span class="tag-new is-pro" data-i18n="f.proTag">Pro</span>
+          </div>
+          <h3 data-i18n="f.smart.title">Wi-Fi, ночной режим и низкий заряд</h3>
+          <p data-i18n="f.smart.text">Pro: тревога, если пропал Wi-Fi, к которому телефон был подключён при постановке. Ночью сирена и вспышка молчат — событие пишется в журнал, фото сохраняются тихо, а оповещения уходят как обычно. Когда заряд упадёт до 15%, придёт одно уведомление.</p>
+          <div class="mode-pills" aria-hidden="true">
+            <span class="mode-pill is-on"><svg class="icon"><use href="#i-wifi"/></svg></span>
+            <span class="mode-pill is-on"><svg class="icon"><use href="#i-moon"/></svg></span>
+            <span class="mode-pill"><svg class="icon"><use href="#i-battery"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card span-6" data-reveal>
+          <div class="card-top">
+            <div class="card-icon is-amber"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg></div>
+            <span class="tag-new is-pro" data-i18n="f.proTag">Pro</span>
+          </div>
+          <h3 data-i18n="f.guard.title">Доверенное место, расписание и SIM</h3>
+          <p data-i18n="f.guard.text">Pro: рядом с сохранённым местом (150 м) подъём телефона не поднимает тревогу. Расписание включает охрану само на Android; на iPhone оно только присылает напоминание. На Android ещё есть тревога при извлечении SIM и оповещения при выключении и включении.</p>
+          <div class="mode-pills" aria-hidden="true">
+            <span class="mode-pill is-on"><svg class="icon"><use href="#i-map-pin"/></svg></span>
+            <span class="mode-pill"><svg class="icon"><use href="#i-calendar"/></svg></span>
+            <span class="mode-pill"><svg class="icon"><use href="#i-sim"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card span-4 is-featured" data-reveal>
+          <div class="card-top">
+            <div class="card-icon is-green"><svg class="icon" aria-hidden="true"><use href="#i-return"/></svg></div>
+            <span class="tag-new">1.1</span>
+          </div>
+          <h3 data-i18n="f.return.title">Тихая отмена</h3>
+          <p data-i18n="f.return.text">Взяли посмотреть время и положили обратно? Если телефон вернулся на место, сирена не включится — только короткая вибрация.</p>
+          <div class="return-mini" aria-hidden="true">
+            <span class="rm-dot is-amber"></span><span class="rm-line"></span>
+            <span class="rm-dot is-green"></span><span class="rm-line"></span>
+            <span class="rm-dot is-green"></span>
+          </div>
+          <a class="card-link" href="#return"><span data-i18n="f.return.link">Как это работает</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="card span-4" data-reveal>
+          <div class="card-icon is-amber"><svg class="icon" aria-hidden="true"><use href="#i-clap"/></svg></div>
+          <h3 data-i18n="f.clap.title">Поиск хлопком</h3>
+          <p data-i18n="f.clap.text">Потеряли телефон дома? Включите прослушивание и хлопните или свистните — он ответит громким звуком. Запись не ведётся.</p>
+          <div class="clap-waves" aria-hidden="true"><span></span><span></span><span></span></div>
+        </article>
+
+        <article class="card span-4" data-reveal>
+          <div class="card-icon is-red"><svg class="icon" aria-hidden="true"><use href="#i-tap"/></svg></div>
+          <h3 data-i18n="f.tap.title">Включение в одно касание</h3>
+          <p data-i18n="f.tap.text">Плитка в шторке и виджет на Android; Siri, «Быстрые команды», кнопка действия и виджет на iPhone.</p>
+          <div class="tap-ripple" aria-hidden="true"><span></span><span></span></div>
+        </article>
+
+        <article class="card span-4" data-reveal>
+          <div class="card-icon is-green"><svg class="icon" aria-hidden="true"><use href="#i-log"/></svg></div>
+          <h3 data-i18n="f.log.title">Журнал тревог</h3>
+          <p data-i18n="f.log.text">Каждая тревога в одном списке: когда, почему и как быстро её сняли. Тихие возвраты, пропажа Wi-Fi, низкий заряд и события SIM — тоже здесь.</p>
+          <div class="mini-log" aria-hidden="true">
+            <span><i class="is-red"></i>09:41</span>
+            <span><i class="is-amber"></i>09:42</span>
+            <span><i class="is-green"></i>09:43</span>
+          </div>
+        </article>
+
+        <article class="card span-4" data-reveal>
+          <div class="card-icon is-amber"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></div>
+          <h3 data-i18n="f.nofalse.title">Без ложных тревог</h3>
+          <p data-i18n="f.nofalse.text">Тест чувствительности покажет, что поднимет тревогу, без сирены. Звонок и вибрация телефона ставят охрану на паузу.</p>
+          <svg class="flatline" viewBox="0 0 140 26" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 13h32l4-1 3 3 4-12 4 20 4-10 3 2h78" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </article>
+
+        <article class="card span-4" data-reveal>
+          <div class="card-icon is-green"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></div>
+          <h3 data-i18n="f.privacy.title">Только на вашем телефоне</h3>
+          <p data-i18n="f.privacy.text">Без аккаунтов, рекламы и аналитики. Фото и журнал хранятся в памяти устройства. Наружу — только если вы сами включите оповещения и укажете свой адрес.</p>
+        </article>
+
+        <article class="card span-4 card-sound" data-reveal>
+          <div class="card-top">
+            <div class="card-icon is-red"><svg class="icon" aria-hidden="true"><use href="#i-siren"/></svg></div>
+            <span class="tag-new is-pro" data-i18n="f.proTag">Pro</span>
+          </div>
+          <h3 data-i18n="f.sound.title">Свой звук сирены, три встроенных и вспышка</h3>
+          <p data-i18n="f.sound.text">Выберите «Вой», «Двухтон» или «Пульс», загрузите свой аудиофайл (до 10 МБ, хранится на телефоне) — и включите вспышку-стробоскоп во время тревоги.</p>
+          <div class="sound-demo" id="soundDemo" data-sound="wail">
+            <div class="sound-wave" aria-hidden="true">
+              <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+              <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span>
+              <span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span>
+              <span style="--i:12"></span><span style="--i:13"></span>
+            </div>
+            <div class="sound-pills" role="group" aria-label="Звуки сирены" data-i18n-aria-label="f.sound.aria">
+              <button type="button" class="sound-pill is-active" data-sound-btn="wail" aria-pressed="true" data-i18n="f.sound.wail">Вой</button>
+              <button type="button" class="sound-pill" data-sound-btn="two" aria-pressed="false" data-i18n="f.sound.two">Двухтон</button>
+              <button type="button" class="sound-pill" data-sound-btn="pulse" aria-pressed="false" data-i18n="f.sound.pulse">Пульс</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-4 card-chargers" data-reveal>
+          <div class="card-top">
+            <div class="card-icon is-green"><svg class="icon" aria-hidden="true"><use href="#i-battery"/></svg></div>
+            <span class="tag-new is-pro" data-i18n="f.proTag">Pro</span>
+          </div>
+          <h3 data-i18n="f.charger.title">Зарядка, наушники и заряд</h3>
+          <p data-i18n="f.charger.text">Тревога, если выдернули зарядку или отключились наушники. А когда заряд дойдёт до 80, 90 или 100%, придёт уведомление.</p>
+          <div class="charger-visual" aria-hidden="true">
+            <span class="cv-tile is-battery"><i></i></span>
+            <span class="cv-tile is-plug"><svg class="icon"><use href="#i-flash"/></svg></span>
+            <span class="cv-tile is-head"><svg class="icon"><use href="#i-headphones"/></svg></span>
+          </div>
+        </article>
+
+        <article class="card span-4 card-pin" data-reveal>
+          <div class="card-icon is-amber"><svg class="icon" aria-hidden="true"><use href="#i-keypad"/></svg></div>
+          <h3 data-i18n="f.pin.title">Свой PIN-код</h3>
+          <p data-i18n="f.pin.text">Задайте PIN из 4–8 цифр для снятия охраны. Его можно сменить или удалить; после нескольких неверных попыток ввод временно блокируется. В строгом режиме работает только отпечаток или лицо.</p>
+          <div class="pin-demo" aria-hidden="true">
+            <div class="pin-display"><span></span><span></span><span></span><span></span></div>
+            <div class="pin-keys"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></div>
+          </div>
+        </article>
+
+        <article class="card span-12 card-languages" data-reveal>
+          <div class="lang-layout">
+            <div class="lang-copy">
+              <div class="card-icon is-green"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
+              <h3 data-i18n="f.lang.title">14 языков интерфейса</h3>
+              <p data-i18n="f.lang.text">Русский, английский, украинский, испанский, португальский, немецкий, французский, итальянский, польский, турецкий, казахский, арабский, японский и китайский. Язык можно выбрать прямо в приложении.</p>
+            </div>
+            <div class="lang-marquee" aria-hidden="true">
+              <div class="lang-track">
+                <div class="lang-group">
+                  <span lang="ru">Привет</span><span lang="en">Hello</span><span lang="uk">Привіт</span><span lang="es">Hola</span><span lang="pt-BR">Olá</span><span lang="de">Hallo</span><span lang="fr">Bonjour</span><span lang="it">Ciao</span><span lang="pl">Cześć</span><span lang="tr">Merhaba</span><span lang="kk">Сәлем</span><span lang="ar">مرحبا</span><span lang="ja">こんにちは</span><span lang="zh-CN">你好</span>
+                </div>
+                <div class="lang-group">
+                  <span lang="ru">Привет</span><span lang="en">Hello</span><span lang="uk">Привіт</span><span lang="es">Hola</span><span lang="pt-BR">Olá</span><span lang="de">Hallo</span><span lang="fr">Bonjour</span><span lang="it">Ciao</span><span lang="pl">Cześć</span><span lang="tr">Merhaba</span><span lang="kk">Сәлем</span><span lang="ar">مرحبا</span><span lang="ja">こんにちは</span><span lang="zh-CN">你好</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS + LIVE DEMO -->
+  <section class="section section-alt" id="how">
+    <div class="container">
+      <div class="how-grid">
+        <div class="how-phone-wrap" data-reveal>
+          <div class="demo-glow" aria-hidden="true"></div>
+          <div class="demo-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="demo-live"><span class="live-dot is-red"></span><span data-i18n="demo.live">Живая демонстрация</span></div>
+          <div class="demo-phone-tilt" id="demoPhoneTilt">
+            <div class="phone demo-phone" id="demoPhone" data-state="off" data-demo-scene="guard">
+              <div class="phone-screen">
+                <div class="phone-glare" aria-hidden="true"></div>
+                <div class="phone-status">
+                  <span>09:41</span>
+                  <span class="status-battery" aria-hidden="true"></span>
+                </div>
+                <div class="phone-island" aria-hidden="true"></div>
+
+                <div class="demo-scene is-active" id="demoSceneGuard" role="tabpanel" aria-labelledby="demoTabGuard" data-demo-panel="guard">
+                  <div class="screen-title" data-i18n="demo.appTitle">Сигнализация</div>
+
+                  <div class="state-view" data-view="off">
+                    <div class="app-ring ring-gray"><span data-i18n="demo.off">Выкл</span></div>
+                    <div class="app-hint" data-i18n="demo.offHint">Охрана выключена</div>
+                  </div>
+                  <div class="state-view" data-view="armed">
+                    <div class="app-ring ring-green"><span data-i18n="demo.armed">Охрана</span></div>
+                    <div class="app-hint" data-i18n="demo.armedHint">Телефон под охраной</div>
+                  </div>
+                  <div class="state-view" data-view="grace">
+                    <div class="app-ring ring-amber"><span class="count" id="demoCount">5</span></div>
+                    <div class="app-hint" data-i18n="demo.graceHint">Положите телефон на место или разблокируйте его, иначе включится сирена</div>
+                  </div>
+                  <div class="state-view" data-view="alarm">
+                    <div class="app-ring ring-white"><span data-i18n="demo.alarm">ТРЕВОГА</span></div>
+                    <div class="alarm-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    <div class="app-hint" data-i18n="demo.alarmHint">Подтвердите, что это вы, чтобы выключить</div>
+                  </div>
+
+                  <button type="button" class="app-btn" id="demoAppBtn">
+                    <span class="app-btn-arm" data-i18n="demo.armBtn">Включить охрану</span>
+                    <span class="app-btn-disarm" data-i18n="demo.disarmBtn">Снять охрану (Face ID)</span>
+                  </button>
+                </div>
+
+                <div class="demo-scene" id="demoScenePhotos" role="tabpanel" aria-labelledby="demoTabPhotos" data-demo-panel="photos">
+                  <div class="ds-head">
+                    <span class="screen-title" data-i18n="scene.photoTitle">Фото (2)</span>
+                    <em class="scene-badge" data-i18n="scene.proAndroid">Pro · Android</em>
+                  </div>
+                  <div class="ds-photos">
+                    <div class="photo-card is-front"><span class="photo-face"></span><i>09:41</i></div>
+                    <div class="photo-card is-back"><span class="photo-room"></span><i>09:41</i></div>
+                  </div>
+                  <div class="ds-photo-meta">
+                    <span class="ds-dot is-red"></span>
+                    <span data-i18n="scene.photoCaption">09:41 · подняли со стола</span>
+                  </div>
+                  <div class="scene-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="scene.photoNote">Хранятся только на телефоне</span></div>
+                  <div class="ds-actions">
+                    <div class="app-btn app-btn-static" data-i18n="scene.shareBtn">Поделиться</div>
+                    <span class="ds-link" data-i18n="scene.deleteAll">Удалить все фото</span>
+                  </div>
+                </div>
+
+                <div class="demo-scene" id="demoSceneLog" role="tabpanel" aria-labelledby="demoTabLog" data-demo-panel="log">
+                  <div class="ds-head">
+                    <span class="screen-title" data-i18n="scene.logTitle">Журнал тревог</span>
+                  </div>
+                  <div class="ds-log">
+                    <div class="scene-log-row is-red">
+                      <strong>09:41</strong>
+                      <div><span data-i18n="scene.logMotion">подняли со стола</span><small data-i18n="scene.logSiren">сирена 14 с</small></div>
+                    </div>
+                    <div class="scene-log-row is-amber">
+                      <strong>08:12</strong>
+                      <div><span data-i18n="scene.logCharger">выдернули зарядку</span><small data-i18n="scene.logDisarmed">сняли через 4 с</small></div>
+                    </div>
+                    <div class="scene-log-row is-amber">
+                      <strong>07:30</strong>
+                      <div><span data-i18n="scene.logHeadphones">отключили наушники</span><small data-i18n="scene.logDisarmed3">сняли через 3 с</small></div>
+                    </div>
+                    <div class="scene-log-row is-green">
+                      <strong data-i18n="scene.yesterday">вчера</strong>
+                      <div><span data-i18n="scene.logReturnedFull">вернули на место через 5 с</span><small data-i18n="scene.logQuiet">без сирены · 5 с</small></div>
+                    </div>
+                  </div>
+                  <div class="ds-actions">
+                    <span class="ds-link" data-i18n="scene.logShowAll">Показать все (12)</span>
+                    <span class="ds-link is-danger" data-i18n="scene.logClear">Очистить журнал</span>
+                  </div>
+                </div>
+
+                <div class="demo-scene" id="demoSceneSettings" role="tabpanel" aria-labelledby="demoTabSettings" data-demo-panel="settings">
+                  <div class="ds-head">
+                    <span class="screen-title" data-i18n="scene.settingsTitle">Настройки</span>
+                  </div>
+                  <div class="ds-settings">
+                    <div class="ds-setting">
+                      <span class="ds-setting-label" data-i18n="scene.setMode">Где телефон</span>
+                      <div class="ds-seg is-two">
+                        <span class="is-active" data-i18n="scene.modeTable">На столе</span>
+                        <span data-i18n="scene.modePocket">В кармане / сумке</span>
+                      </div>
+                    </div>
+                    <div class="ds-setting">
+                      <span class="ds-setting-label" data-i18n="scene.setSensitivity">Чувствительность</span>
+                      <div class="ds-seg is-three">
+                        <span data-i18n="scene.sensLow">Низкая</span>
+                        <span class="is-active" data-i18n="scene.sensMedium">Средняя</span>
+                        <span data-i18n="scene.sensHigh">Высокая</span>
+                      </div>
+                    </div>
+                    <div class="ds-setting">
+                      <span class="ds-setting-label" data-i18n="scene.setGrace">Время на разблокировку</span>
+                      <div class="ds-seg is-three">
+                        <span data-i18n="scene.sec3">3 с</span>
+                        <span class="is-active" data-i18n="scene.sec5">5 с</span>
+                        <span data-i18n="scene.sec10">10 с</span>
+                      </div>
+                    </div>
+                    <div class="ds-setting">
+                      <span class="ds-setting-label" data-i18n="scene.setDelay">Задержка перед включением</span>
+                      <div class="ds-seg is-three">
+                        <span data-i18n="scene.sec5">5 с</span>
+                        <span class="is-active" data-i18n="scene.sec10">10 с</span>
+                        <span data-i18n="scene.sec20">20 с</span>
+                      </div>
+                    </div>
+                    <div class="ds-setting">
+                      <span class="ds-setting-label"><span data-i18n="scene.setSound">Звук сирены</span><em class="scene-badge">Pro</em></span>
+                      <div class="ds-seg is-three">
+                        <span class="is-active" data-i18n="f.sound.wail">Вой</span>
+                        <span data-i18n="f.sound.two">Двухтон</span>
+                        <span data-i18n="f.sound.pulse">Пульс</span>
+                      </div>
+                    </div>
+                    <div class="ds-toggle-row">
+                      <span data-i18n="scene.setReturn">Тихая отмена</span>
+                      <i class="scene-switch is-on"></i>
+                    </div>
+                    <div class="ds-toggle-row">
+                      <span data-i18n="scene.setCallPause">Пауза во время звонка</span>
+                      <i class="scene-switch is-on"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="demo-scene" id="demoSceneFind" role="tabpanel" aria-labelledby="demoTabFind" data-demo-panel="find">
+                  <div class="ds-head">
+                    <span class="screen-title" data-i18n="scene.findTitle">Найти телефон хлопком</span>
+                  </div>
+                  <div class="ds-find-visual" aria-hidden="true">
+                    <span class="ds-sound-ring"></span>
+                    <span class="ds-sound-ring"></span>
+                    <span class="ds-sound-ring"></span>
+                    <span class="ds-clap-ic"><svg class="icon"><use href="#i-clap"/></svg></span>
+                  </div>
+                  <div class="ds-seg is-two ds-find-seg">
+                    <span class="is-active" data-i18n="scene.findClap">Хлопки</span>
+                    <span data-i18n="scene.findWhistle">Свист</span>
+                  </div>
+                  <div class="ds-find-hint" data-i18n="scene.findHint">Микрофон слушает только хлопки и свист. Звук никуда не записывается и не отправляется.</div>
+                  <div class="app-btn app-btn-static" data-i18n="scene.findListen">Слушать</div>
+                </div>
+
+                <div class="phone-home" aria-hidden="true"></div>
+                <div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-scene-tabs" role="tablist" aria-label="Экраны приложения" data-i18n-aria-label="demo.tabsAria">
+            <button type="button" role="tab" id="demoTabGuard" class="demo-scene-tab is-active" aria-selected="true" aria-controls="demoSceneGuard" data-demo-tab="guard">
+              <svg class="icon" aria-hidden="true"><use href="#i-owner"/></svg>
+              <span data-i18n="demo.tabGuard">Охрана</span>
+            </button>
+            <button type="button" role="tab" id="demoTabPhotos" class="demo-scene-tab" aria-selected="false" aria-controls="demoScenePhotos" data-demo-tab="photos">
+              <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+              <span data-i18n="demo.tabPhotos">Фото</span>
+            </button>
+            <button type="button" role="tab" id="demoTabLog" class="demo-scene-tab" aria-selected="false" aria-controls="demoSceneLog" data-demo-tab="log">
+              <svg class="icon" aria-hidden="true"><use href="#i-log"/></svg>
+              <span data-i18n="demo.tabLog">Журнал</span>
+            </button>
+            <button type="button" role="tab" id="demoTabSettings" class="demo-scene-tab" aria-selected="false" aria-controls="demoSceneSettings" data-demo-tab="settings">
+              <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>
+              <span data-i18n="demo.tabSettings">Настройки</span>
+            </button>
+            <button type="button" role="tab" id="demoTabFind" class="demo-scene-tab" aria-selected="false" aria-controls="demoSceneFind" data-demo-tab="find">
+              <svg class="icon" aria-hidden="true"><use href="#i-clap"/></svg>
+              <span data-i18n="demo.tabFind">Найти</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="how-copy" data-reveal>
+          <div class="section-head">
+            <p class="section-eyebrow" data-i18n="demo.eyebrow">Как это работает</p>
+            <h2 class="section-title" data-i18n="demo.title">Четыре шага до спокойствия</h2>
+            <p class="section-sub" data-i18n="demo.sub">Включите охрану, заблокируйте экран и положите телефон. Дальше он сам следит за датчиками движения. Нажмите на кнопки, чтобы увидеть, как это работает.</p>
+          </div>
+
+          <ol class="steps" id="demoSteps">
+            <li class="step" data-step="0">
+              <span class="step-num">1</span>
+              <div>
+                <h3 data-i18n="demo.step1.title">Включите охрану</h3>
+                <p data-i18n="demo.step1.text">Один тап в приложении, с плитки или виджета. Через 5–20 секунд телефон встанет под охрану.</p>
+              </div>
+            </li>
+            <li class="step" data-step="1">
+              <span class="step-num">2</span>
+              <div>
+                <h3 data-i18n="demo.step2.title">Положите телефон</h3>
+                <p data-i18n="demo.step2.text">Экран можно заблокировать. Пока телефон лежит неподвижно, приложение следит за датчиками.</p>
+              </div>
+            </li>
+            <li class="step" data-step="2">
+              <span class="step-num">3</span>
+              <div>
+                <h3 data-i18n="demo.step3.title">Вас предупредят</h3>
+                <p data-i18n="demo.step3.text">Телефон подняли — короткая вибрация и отсчёт 3, 5 или 10 секунд. Положите на место или подтвердите, что это вы.</p>
+              </div>
+            </li>
+            <li class="step" data-step="3">
+              <span class="step-num">4</span>
+              <div>
+                <h3 data-i18n="demo.step4.title">Сирена</h3>
+                <p data-i18n="demo.step4.text">Не подтвердили — громкая сирена, которая не замолчит, пока владелец не снимет охрану.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="demo-controls">
+            <button type="button" class="btn btn-primary btn-sm" id="demoThief"><span data-i18n="demo.btnThief">Сценарий: взяли и унесли</span></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="demoReturn"><span data-i18n="demo.btnReturn">Сценарий: взяли и вернули</span></button>
+            <button type="button" class="btn btn-ghost btn-sm" id="demoReset" data-i18n="demo.btnReset">Сброс</button>
+          </div>
+          <p class="demo-status" id="demoStatus" aria-live="polite"></p>
+          <p class="demo-note" data-i18n="demo.hint">Демонстрация без звука</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIET RETURN -->
+  <section class="section" id="return">
+    <div class="container">
+      <div class="return-grid">
+        <div class="return-copy" data-reveal>
+          <div class="section-head">
+            <p class="section-eyebrow" data-i18n="return.eyebrow">Новое в 1.1</p>
+            <h2 class="section-title" data-i18n="return.title">Взяли посмотреть время и положили обратно? Сирена промолчит.</h2>
+            <p class="section-sub" data-i18n="return.sub">Если телефон подняли, но через пару секунд вернули на место и он лежит неподвижно — охрана тихо возвращается, а в журнале появляется запись. Это защищает от ложных тревог, но не помогает вору.</p>
+          </div>
+
+          <ul class="rules">
+            <li>
+              <span class="rule-ic is-green"><svg class="icon" aria-hidden="true"><use href="#i-return"/></svg></span>
+              <div>
+                <h3 data-i18n="return.rule1.title">Положили обратно — тихо</h3>
+                <p data-i18n="return.rule1.text">5 секунд покоя в прежнем положении — сирена не включается, фото «нарушителя» удаляется.</p>
+              </div>
+            </li>
+            <li>
+              <span class="rule-ic is-red"><svg class="icon" aria-hidden="true"><use href="#i-siren"/></svg></span>
+              <div>
+                <h3 data-i18n="return.rule2.title">Унесли или держат — сирена</h3>
+                <p data-i18n="return.rule2.text">Пока телефон в руках или его несут, покой не засчитывается. Вернуть можно только в первые 4 секунды.</p>
+              </div>
+            </li>
+            <li>
+              <span class="rule-ic is-red"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+              <div>
+                <h3 data-i18n="return.rule3.title">Пытались разблокировать — сирена</h3>
+                <p data-i18n="return.rule3.text">Неверный код, отпечаток или разблокированный экран отменяют тихую отмену.</p>
+              </div>
+            </li>
+            <li>
+              <span class="rule-ic is-amber"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              <div>
+                <h3 data-i18n="return.rule4.title">Повторно — не раньше чем через 5 минут</h3>
+                <p data-i18n="return.rule4.text">После тихой отмены телефон сразу снова под охраной, а повторная отмена временно недоступна.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="return-visual" data-reveal>
+          <div class="timeline-card">
+            <div class="timeline-head">
+              <span class="live-dot"></span>
+              <span data-i18n="return.scenario">Сценарий: взяли посмотреть время</span>
+              <span class="return-pill" data-i18n="return.pill">Сирена промолчала</span>
+            </div>
+            <ol class="timeline">
+              <li><span class="t-dot is-amber"></span><span data-i18n="return.t0">0 с — телефон подняли</span></li>
+              <li><span class="t-dot is-green"></span><span data-i18n="return.t1">1 с — положили на место</span></li>
+              <li><span class="t-dot is-green"></span><span data-i18n="return.t6">6 с — охрана снова включена, сирены нет</span></li>
+            </ol>
+            <div class="log-line">
+              <span class="log-time">09:41</span>
+              <span data-i18n="return.logLine">подняли со стола · вернули на место через 5 с</span>
+            </div>
+            <div class="toggle-demo">
+              <span data-i18n="return.toggleLabel">Отмена, если вернули на место</span>
+              <span class="mini-switch" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="section section-alt" id="video">
+    <div class="container">
+      <div class="video-grid">
+        <div class="video-copy" data-reveal>
+          <div class="section-head">
+            <p class="section-eyebrow" data-i18n="video.eyebrow">Видео</p>
+            <h2 class="section-title" data-i18n="video.title">Посмотрите, как телефон охраняет себя сам</h2>
+            <p class="section-sub" data-i18n="video.sub">Короткая запись с настоящего телефона: охрана включена, телефон лежит на столе, его поднимают — отсчёт, сирена и снятие владельцем.</p>
+          </div>
+          <ul class="video-points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="video.b1">Охрана работает в фоне — уведомление всегда на экране</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="video.b2">Телефон взяли — пошёл отсчёт</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="video.b3">Сирена даже в беззвучном режиме</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="video.b4">Снятие отпечатком или лицом</span></li>
+          </ul>
+          <p class="video-note" data-i18n="video.note">28 секунд · запись с настоящего телефона</p>
+        </div>
+
+        <div class="video-wrap" data-reveal>
+          <div class="video-badge"><span class="live-dot is-red"></span><span data-i18n="video.badge">Реальная запись</span></div>
+          <div class="video-shell">
+            <video class="demo-video" data-video-lang="ru" controls playsinline preload="none" poster="assets/poster-ru.jpg" width="720" height="1780">
+              <source src="assets/demo-ru.mp4" type="video/mp4">
+              <span data-i18n="video.fallback">Ваш браузер не поддерживает видео.</span>
+            </video>
+            <video class="demo-video" data-video-lang="en" controls playsinline preload="none" poster="assets/poster-en.jpg" width="720" height="1780" hidden>
+              <source src="assets/demo-en.mp4" type="video/mp4">
+              <span data-i18n="video.fallback">Ваш браузер не поддерживает видео.</span>
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERTS -->
+  <section class="section alerts" id="alerts">
+    <div class="alerts-bg" aria-hidden="true">
+      <div class="alerts-grid-bg"></div>
+      <div class="alerts-orb"></div>
+    </div>
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-eyebrow" data-i18n="alerts.eyebrow">Оповещения · Pro</p>
+        <h2 class="section-title" data-i18n="alerts.title">Телефон подняли — вы узнаете об этом где угодно</h2>
+        <p class="section-sub" data-i18n="alerts.sub">Pro-функция: при тревоге приложение отправит сообщение в ваш Telegram-бот или на вебхук; на Android — ещё и при неверном коде блокировки или отпечатке. В настроенном Telegram-боте работают команды /find, /siren, /stop, /location и /help. Если включить геолокацию, в сообщении будет ссылка на карту с координатами.</p>
+      </div>
+
+      <div class="alerts-layout">
+        <div class="alerts-stage" id="alertStage" data-trigger="motion" data-reveal>
+          <div class="alert-map" aria-hidden="true">
+            <div class="map-grid"></div>
+            <span class="map-road road-1"></span>
+            <span class="map-road road-2"></span>
+            <span class="map-road road-3"></span>
+            <span class="map-route"></span>
+            <span class="map-coords">55.75580, 37.61730</span>
+            <span class="map-pin"><i></i><svg class="icon"><use href="#i-map-pin"/></svg></span>
+          </div>
+
+          <div class="alert-device" id="alertDevice">
+            <div class="alert-device-head">
+              <div class="alert-channel-tabs" role="tablist" aria-label="Канал оповещения" data-i18n-aria-label="alerts.tabAria">
+                <button type="button" role="tab" id="alertTabTelegram" aria-controls="alertViewTelegram" aria-selected="true" class="is-active" data-alert-view="telegram" data-i18n="alerts.tabTelegram">Telegram</button>
+                <button type="button" role="tab" id="alertTabWebhook" aria-controls="alertViewWebhook" aria-selected="false" data-alert-view="webhook" data-i18n="alerts.tabWebhook">Вебхук</button>
+              </div>
+              <span class="alert-live"><span class="live-dot is-red"></span><span data-i18n="alerts.live">Демонстрация</span></span>
+            </div>
+
+            <div class="alert-view" id="alertViewTelegram" role="tabpanel" aria-labelledby="alertTabTelegram" data-alert-panel="telegram">
+              <div class="tg-head">
+                <span class="tg-avatar"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+                <div>
+                  <strong data-i18n="alerts.botName">Бот PhoneGuard</strong>
+                  <small data-i18n="alerts.botStatus">только что</small>
+                </div>
+              </div>
+              <div class="tg-bubble" id="alertBubble">
+                <strong data-i18n="alerts.msgTitle">Тревога PhoneGuard</strong>
+                <span class="tg-reason" id="alertReason" data-i18n="alerts.reasonMotion">Телефон подняли со стола</span>
+                <span class="tg-place"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg><span><span data-i18n="alerts.placeLabel">Место:</span> 55.75580, 37.61730</span></span>
+                <span class="tg-time">09:41</span>
+              </div>
+              <div class="tg-typing" id="alertTyping" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+
+            <div class="alert-view" id="alertViewWebhook" role="tabpanel" aria-labelledby="alertTabWebhook" data-alert-panel="webhook" hidden>
+              <div class="wh-head">
+                <span class="wh-method">POST</span>
+                <span class="wh-url" data-i18n="alerts.webhookUrl">https://ваш-сервер/alert</span>
+              </div>
+              <pre class="wh-body" id="alertWebhookBody">{ }</pre>
+            </div>
+          </div>
+
+          <div class="alert-triggers">
+            <p class="alert-triggers-label" data-i18n="alerts.triggersLabel">Выберите причину тревоги</p>
+            <div class="alert-chips" role="group" aria-label="Причины тревоги" data-i18n-aria-label="alerts.triggersAria">
+              <button type="button" class="alert-chip is-active" data-alert-trigger="motion" aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="#i-tap"/></svg>
+                <span data-i18n="alerts.tapMotion">Подняли телефон</span>
+              </button>
+              <button type="button" class="alert-chip" data-alert-trigger="charger" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-battery"/></svg>
+                <span data-i18n="alerts.tapCharger">Отключили зарядку</span>
+              </button>
+              <button type="button" class="alert-chip" data-alert-trigger="wrong" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+                <span data-i18n="alerts.tapWrong">Неверный код</span>
+              </button>
+            </div>
+            <p class="alert-hint" data-i18n="alerts.hint">Нажмите причину — сообщение и запрос обновятся.</p>
+          </div>
+        </div>
+
+        <div class="alerts-copy" data-reveal>
+          <ul class="alert-points">
+            <li>
+              <span class="rule-ic is-green"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+              <p data-i18n="alerts.p1">Telegram-бот или вебхук на ваш выбор — можно указать оба адреса. В Telegram-боте работают команды /find, /siren, /stop, /location и /help.</p>
+            </li>
+            <li>
+              <span class="rule-ic is-red"><svg class="icon" aria-hidden="true"><use href="#i-siren"/></svg></span>
+              <p data-i18n="alerts.p2">В сообщении есть причина: подняли телефон, отключили зарядку или наушники; на Android — неверный код или отпечаток.</p>
+            </li>
+            <li>
+              <span class="rule-ic is-amber"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg></span>
+              <p data-i18n="alerts.p3">Геолокация — только по явному включению и с разрешением. Без неё сообщение уйдёт без координат.</p>
+            </li>
+            <li>
+              <span class="rule-ic is-green"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+              <p data-i18n="alerts.p4">Выключено по умолчанию, только в Pro. Данные уходят на ваш адрес, своего сервера у нас нет.</p>
+            </li>
+          </ul>
+          <p class="alerts-note" data-i18n="alerts.note">Оповещения работают, пока телефон в сети. В Telegram-боте команды /find (сигнал 8 с), /siren (до 60 с), /stop, /location и /help принимаются только из указанного чата; пока охрана включена, приложение проверяет бота каждые 8 секунд. Снять охрану или стереть данные через Telegram нельзя. В release-сборке вебхук должен быть по HTTPS, Telegram работает через официальный Bot API.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRO -->
+  <section class="section" id="pro">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-eyebrow" data-i18n="pro.eyebrow">Pro</p>
+        <h2 class="section-title" data-i18n="pro.title">Больше защиты — один раз и навсегда</h2>
+        <p class="section-sub" data-i18n="pro.sub">Основная охрана бесплатна. Pro открывает дополнительные функции разовой покупкой в Google Play или App Store. Без подписки и скрытых списаний.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan plan-free" data-reveal>
+          <div class="plan-head">
+            <div>
+              <h3 data-i18n="free.title">Бесплатно</h3>
+              <p class="plan-tag" data-i18n="free.tag">Основная охрана</p>
+            </div>
+            <span class="plan-price" data-i18n="free.price">навсегда</span>
+          </div>
+          <ul class="plan-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="free.f1">Громкая сирена даже в беззвучном режиме</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="free.f2">Снятие по Face ID, отпечатку или своему PIN</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="free.f3">Режимы «На столе» и «В кармане / сумке»</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="free.f4">Тихая отмена, если вернули на место</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="free.f5">Журнал тревог, задержка и чувствительность</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="free.f6">Поиск телефона хлопком или свистом</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="free.f7">14 языков и выбор языка в приложении</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="free.f8">Тест чувствительности без сирены и пауза на звонок</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="free.f9">Профили «Дом», «Офис», «Кафе» и «Карман»</span></li>
+          </ul>
+        </article>
+
+        <article class="plan plan-pro" data-reveal>
+          <div class="plan-badge" data-i18n="pro.badge">Разово · без подписки</div>
+          <div class="plan-head">
+            <div>
+              <h3>Pro</h3>
+              <p class="plan-tag" data-i18n="pro.tag">Дополнительные функции</p>
+            </div>
+          </div>
+          <ul class="plan-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pro.f1">Защита от выхватывания и режим «Бег и спорт»</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pro.f2">Wi-Fi-тревога, ночной тихий режим без сирены и уведомление о низком заряде</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pro.f3">Доверенное место (150 м), расписание и Telegram-команды; на Android — SIM и питание</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pro.f4">Три встроенных звука сирены («Вой», «Двухтон», «Пульс») и свой звук из аудиофайла</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pro.f5">Вспышка-стробоскоп во время тревоги</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pro.f6">Тревога при отключении зарядки или наушников; уведомление о заряде 80, 90 или 100%</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pro.f7">Фото с двух камер и при неверном коде или отпечатке <em>(Android)</em></span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pro.f8">Видео-улика 8 секунд со звуком с фронтальной камеры <em>(Android)</em></span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pro.f9">Оповещения в Telegram или на вебхук; геолокация в ссылке на карту</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pro.f10">Авто-продолжение охраны: повторный цикл через 10, 30 или 60 секунд</span></li>
+          </ul>
+          <a class="btn btn-primary plan-cta" href="https://play.google.com/store/apps/details?id=com.phoneguard.alarm" target="_blank" rel="noopener">
+            <span data-i18n="pro.cta">Купить в Google Play</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <p class="plan-note" data-i18n="pro.note">Фото и видео хранятся только на телефоне и отправляются куда-либо только через ваше «Поделиться». Оповещения уходят только на ваш адрес и только если вы их включили. На iPhone фоновой камеры нет — там только звук сирены.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="section section-privacy" id="privacy">
+    <div class="container">
+      <div class="privacy-card" data-reveal>
+        <div class="privacy-glow" aria-hidden="true"></div>
+        <div class="privacy-layout">
+          <div class="privacy-main">
+            <span class="privacy-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <p class="section-eyebrow" data-i18n="privacy.eyebrow">Приватность</p>
+            <h2 class="section-title" data-i18n="privacy.title">Никакой слежки. Только защита.</h2>
+            <p class="section-sub" data-i18n="privacy.sub">Обещание простое: приложение работает на вашем телефоне и не собирает данные. Ни аккаунтов, ни рекламы, ни аналитики.</p>
+            <ul class="privacy-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="privacy.p1">Сеть нужна для покупки Pro и — только по вашему выбору — для оповещений в Telegram или на ваш вебхук. Своего сервера у нас нет.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="privacy.p2">Микрофон слушает хлопки и свист, а на Android пишет звук к видео-улике — только если вы включили видео и разрешили микрофон.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="privacy.p3">Фото, видео и журнал тревог хранятся в памяти устройства.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="privacy.p4">Камера и видео (Android), геолокация и Wi-Fi-тревога — только по явному включению, по умолчанию выключены.</span></li>
+            </ul>
+            <div class="privacy-actions">
+              <a class="btn btn-secondary" href="privacy.html" data-i18n="privacy.link">Политика конфиденциальности</a>
+            </div>
+          </div>
+
+          <div class="privacy-visual" aria-hidden="true">
+            <div class="privacy-radar"></div>
+            <div class="pv-center">
+              <svg class="icon"><use href="#i-owner"/></svg>
+              <span data-i18n="privacy.center">Только телефон</span>
+            </div>
+            <div class="pv-node pv-1"><svg class="icon"><use href="#i-cloud-off"/></svg><span data-i18n="privacy.d1">Облако</span></div>
+            <div class="pv-node pv-2"><svg class="icon"><use href="#i-eye-off"/></svg><span data-i18n="privacy.d2">Трекеры</span></div>
+            <div class="pv-node pv-3"><svg class="icon"><use href="#i-ban"/></svg><span data-i18n="privacy.d3">Реклама</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITS -->
+  <section class="section limits" id="limits">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-eyebrow" data-i18n="limits.eyebrow">Честно об ограничениях</p>
+        <h2 class="section-title" data-i18n="limits.title">Что не даёт сделать система телефона</h2>
+        <p class="section-sub" data-i18n="limits.sub">Обе версии поднимают сирену, когда телефон берут без вас. Часть возможностей зависит от Android и iOS — вот честная таблица без мелкого шрифта.</p>
+      </div>
+      <div class="limits-wrap" data-reveal>
+        <table class="limits-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="limits.colWhat">Что это</th>
+              <th scope="col" data-i18n="limits.colIos">iPhone</th>
+              <th scope="col" data-i18n="limits.colAndroid">Android</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="limits.r1q">Выключение телефона</th>
+              <td data-i18n="limits.r1ios">Сигнализация не мешает выключить телефон. Включите «Локатор» и «Защиту украденного устройства».</td>
+              <td data-i18n="limits.r1and">Сигнализация не мешает выключить телефон. Включите «Защиту от кражи» и «Найти устройство».</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="limits.r2q">Камера и видео в фоне</th>
+              <td data-i18n="limits.r2ios">Недоступны: фото и видео нарушителя нет, камера работает только при открытом приложении.</td>
+              <td data-i18n="limits.r2and">Работает в Pro: фото с двух камер и видео 8 секунд со звуком, пока идёт охрана.</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="limits.r3q">Режим «В кармане»</th>
+              <td data-i18n="limits.r3ios">Работает, пока приложение открыто и не усыплено.</td>
+              <td data-i18n="limits.r3and">Работает с погашенным экраном в фоновой службе.</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="limits.r4q">Громкость сирены</th>
+              <td data-i18n="limits.r4ios">Системная громкость; звук уходит в подключённые наушники.</td>
+              <td data-i18n="limits.r4and">Сирена обходит беззвучный режим и «Не беспокоить» с вашего разрешения.</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="limits.r5q">Расписание</th>
+              <td data-i18n="limits.r5ios">Только напоминание: iOS не запускает приложение в фоне.</td>
+              <td data-i18n="limits.r5and">Включает охрану сама; если система запретила запуск — присылает напоминание.</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="limits.r6q">SIM и питание</th>
+              <td data-i18n="limits.r6ios">Тревоги при извлечении SIM нет; о выключении приложение не узнает.</td>
+              <td data-i18n="limits.r6and">Тревога при извлечении SIM, оповещения при выключении и после включения (Pro).</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="limits.r7q">Чтобы охрана не уснула</th>
+              <td data-i18n="limits.r7ios">Не смахивайте приложение из списка запущенных: аудиосессия держит охрану.</td>
+              <td data-i18n="limits.r7and">Не отключайте уведомление охраны; исключите приложение из оптимизации батареи.</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="limits.r8q">Защита от выхватывания</th>
+              <td data-i18n="limits.r8ios">Работает в Pro, пока PhoneGuard запущен и не выгружен: охрану держит аудиосессия.</td>
+              <td data-i18n="limits.r8and">Работает в Pro, даже с выключенным и заблокированным экраном.</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="limits.r9q">Wi-Fi, ночь и доверенное место</th>
+              <td data-i18n="limits.r9ios">Wi-Fi-тревога, ночной режим и доверенное место (150 м) — в Pro, пока приложение живёт в фоне; расписание только напоминает.</td>
+              <td data-i18n="limits.r9and">Wi-Fi-тревога, ночной режим без сирены, низкий заряд и доверенное место (150 м) — в Pro.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container narrow">
+      <div class="section-head" data-reveal>
+        <p class="section-eyebrow" data-i18n="faq.eyebrow">Вопросы</p>
+        <h2 class="section-title" data-i18n="faq.title">Частые вопросы</h2>
+      </div>
+      <div class="faq" data-reveal>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q1">Может ли приложение помешать выключить телефон?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.a1">Нет, ни одно приложение этого не может. Поэтому включите встроенную защиту: «Найти устройство» (Google) помогает на Android, а «Локатор» (Find My) — на iPhone. Вместе с «Сигнализацией» это надёжная защита.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q2">Что если телефон позвонит или придёт уведомление?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.a2">Во время звонка охрана ставит себя на паузу, чтобы вибрация не подняла ложную тревогу. После звонка охрана включается снова.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q3">Почему сирена звучит, даже когда телефон на беззвучном?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.a3">Это её главная задача. На Android приложение временно поднимает громкость тревоги и обходит «Не беспокоить», а после снятия возвращает настройки обратно. На iPhone сирена играет через аудиосессию и в беззвучном режиме, но громкость остаётся системной, а звук идёт в подключённые наушники.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q4">Что происходит с фото и видео нарушителя?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.a4">На Android (Pro) фото и 8-секундный ролик снимаются только если вы сами включили эти функции. Они хранятся в личной памяти приложения на телефоне и никуда не отправляются, пока вы не нажмёте «Поделиться». Звук в ролике пишется, только если разрешён микрофон; без него видео будет без звука. Если тревогу тихо отменили, фото и ролик удаляются. На iPhone система не разрешает камере работать в фоне, поэтому таких фото и видео нет.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q5">Нужен ли интернет для работы?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.a5">Для самой охраны — нет: сирена, датчики и журнал работают на устройстве. Интернет нужен магазину для покупки Pro и, если вы включите оповещения в Telegram или на вебхук, для их отправки.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q6">На каких языках доступно приложение?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.a6">На 14 языках: русском, английском, украинском, испанском, португальском, немецком, французском, итальянском, польском, турецком, казахском, арабском, японском и китайском.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q7">Как работают оповещения в Telegram и на вебхук?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.a7">Это функция Pro, по умолчанию выключена. Вы вписываете токен своего Telegram-бота и ID чата или адрес своего вебхука (в release — HTTPS), и при тревоге приложение отправляет туда сообщение; на Android — ещё и при неверном коде блокировки или отпечатке. В Telegram-боте работают команды /find, /siren, /stop, /location и /help; они принимаются только из указанного чата, а пока охрана включена, приложение проверяет бота каждые 8 секунд. Если включён пункт «Добавлять геолокацию» и выдано разрешение, в сообщение добавляется ссылка на карту с координатами. Своего сервера у приложения нет, адрес хранится только на телефоне.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q8">Чем отличаются Android и iPhone?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.a8">Основная охрана, тихая отмена, защита от выхватывания, Wi-Fi-тревога, ночной режим, низкий заряд и доверенное место есть на обеих платформах. На Android дополнительно доступны фото с двух камер, фото при неверном коде и видео-улика 8 секунд (Pro), полностью тихий режим «В кармане» при заблокированном экране, расписание с самостоятельным включением охраны и тревога SIM/питания. На iPhone система не даёт камере работать в фоне (поэтому там нет фото и видео), режим «В кармане» работает при открытом приложении, расписание только присылает напоминание, а громкость сирены системная — звук идёт в подключённые наушники.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq.q9">Как работает защита от выхватывания?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <p data-i18n="faq.a9">Это функция Pro. Резкий рывок включает сирену сразу, без отсчёта, даже с выключенным экраном. Ходьба, бег и тренировки с телефоном в руке тревогу не поднимают — «Бег и спорт» помнит ритм между подходами. На Android защита работает, пока служба охраны запущена в фоне, на iPhone — пока PhoneGuard не выгружен из списка запущенных: охрану держит аудиосессия.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="download" id="download">
+    <div class="container">
+      <div class="download-card" data-reveal>
+        <span class="download-border" aria-hidden="true"></span>
+        <div class="download-glow" aria-hidden="true"></div>
+        <div class="download-beacon" aria-hidden="true"><span></span><span></span><span></span></div>
+        <svg class="download-logo" viewBox="19 19 70 70" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="download-badge" data-i18n="download.badge">Основная охрана бесплатна</span>
+        <h2>
+          <span data-i18n="download.title1">Оставьте телефон —</span>
+          <span class="grad" data-i18n="download.title2">и не переживайте</span>
+        </h2>
+        <p data-i18n="download.sub">Защитите его от чужих рук уже сегодня. Основная охрана бесплатна, рекламы и подписок нет.</p>
+        <div class="store-buttons">
+          <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.phoneguard.alarm" target="_blank" rel="noopener">
+            <svg class="store-ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4.5 2.8l11.2 9.2-11.2 9.2c-.3-.2-.5-.6-.5-1V3.8c0-.4.2-.8.5-1z" fill="#00c3f7"/>
+              <path d="M4.5 2.8c.2-.1.5-.1.8.1l12.5 7.2-2.9 2.9z" fill="#00e676"/>
+              <path d="M17.8 10.1l2.7 1.6c.7.4.7 1.2 0 1.6l-2.7 1.6-3.1-2.4z" fill="#ffc107"/>
+              <path d="M4.5 21.2c.2.1.5.1.8-.1l12.5-7.2-2.9-2.9z" fill="#ff3b30"/>
+            </svg>
+            <span><small data-i18n="download.gpSmall">Доступно в</small><strong data-i18n="download.gp">Google Play</strong></span>
+          </a>
+          <span class="store-btn is-soon" aria-disabled="true">
+            <svg class="store-ic is-apple" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M17.05 12.54c-.03-2.5 2.04-3.7 2.13-3.76-1.16-1.7-2.97-1.93-3.61-1.96-1.54-.16-3 .9-3.78.9-.78 0-1.98-.88-3.26-.86-1.68.03-3.23.98-4.1 2.48-1.75 3.03-.45 7.52 1.25 9.98.83 1.2 1.82 2.56 3.12 2.51 1.25-.05 1.72-.81 3.23-.81 1.5 0 1.93.81 3.25.79 1.34-.03 2.19-1.22 3.01-2.43.95-1.39 1.34-2.74 1.36-2.81-.03-.01-2.6-1-2.6-4.03zM14.5 5.3c.67-.81 1.12-1.94 1-3.06-1.02.04-2.25.68-2.98 1.49-.66.75-1.2 1.9-1.05 3 1.14.09 2.3-.58 3.03-1.43z"/>
+            </svg>
+            <span><small data-i18n="download.asSmall">Скоро в</small><strong>App Store</strong></span>
+          </span>
+        </div>
+        <p class="download-note" data-i18n="download.note">Android · iPhone · 14 языков · без рекламы</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="brand-logo" viewBox="19 19 70 70" aria-hidden="true"><use href="#i-logo"/></svg>
+      <div>
+        <div class="footer-name">PhoneGuard</div>
+        <div class="footer-copy" data-i18n="footer.copy">© 2026 Derdela · PhoneGuard</div>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Нижняя навигация">
+      <a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a>
+      <a href="mailto:kongonamongo@gmail.com" data-i18n="footer.contact">Написать нам</a>
+    </nav>
+  </div>
+  <div class="container footer-note" data-i18n="footer.disclaimer">Google Play и App Store — товарные знаки Google LLC и Apple Inc. Ни одно приложение не может помешать выключить телефон — включите встроенный поиск устройства.</div>
+</footer>
+
+<a class="to-top" id="toTop" href="#top" tabindex="-1">
+  <span class="sr-only" data-i18n="a11y.top">Наверх</span>
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+</a>
+
+<script src="app.js"></script>
+</body>
+</html>
